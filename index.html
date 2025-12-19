@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Arena Breakout</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    #quiz {
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      background: #222;
+      color: #fff;
+    }
+    button:hover {
+      background: #333;
+    }
+  </style>
+</head>
+<body>
+  <div id="quiz">
+    <h2 id="question"></h2>
+    <div id="answers"></div>
+    <div class="score">Pontuação: <span id="score">0</span></div>
+  </div>
+
+  <script>
+    const questions = [
+      {q:'Arena Breakout é um jogo de qual gênero?', a:['MOBA','FPS','RPG','Corrida'], c:1},
+      {q:'O foco principal do Arena Breakout é:', a:['Exploração','Extração','Construção','História'], c:1},
+      {q:'Arena Breakout é conhecido por ser:', a:['Arcade','Realista','Cartoon','Fantasia'], c:1},
+      {q:'Qual visão o jogo utiliza?', a:['Terceira pessoa','Isométrica','Primeira pessoa','Top-down'], c:2},
+      {q:'Em Arena Breakout você perde os itens se:', a:['Morrer','Deslogar','Cair','Atirar'], c:0},
+      {q:'O sistema de loot do jogo é:', a:['Fixo','Aleatório','Comprado','Infinito'], c:1},
+      {q:'Qual é o objetivo principal da partida?', a:['Matar todos','Sobreviver','Extrair','Pontuar'], c:2},
+      {q:'Arena Breakout possui sistema de:', a:['Clãs','Economia','Magia','Classes fixas'], c:1},
+      {q:'O jogo está disponível principalmente em:', a:['Console','PC','Mobile','VR'], c:2},
+      {q:'Qual item protege a cabeça?', a:['Colete','Capacete','Bota','Luvas'], c:1},
+      {q:'Qual item protege o corpo?', a:['Capacete','Colete','Mochila','Cinto'], c:1},
+      {q:'Quanto maior o loot, maior o:', a:['Peso','Preço','Dano','Tempo'], c:0},
+      {q:'Arena Breakout valoriza:', a:['Rush','Estratégia','Velocidade','Parkour'], c:1},
+      {q:'Você pode customizar:', a:['Mapas','Armas','Personagens','Veículos'], c:2},
+      {q:'O som no jogo é importante para:', a:['Estética','Localizar inimigos','Pontuar','Curar'], c:1},
+      {q:'Qual item permite carregar loot?', a:['Bolso','Colete','Mochila','Capa'], c:2},
+      {q:'Arena Breakout possui sistema de:', a:['Durabilidade','Energia mágica','Níveis','Pets'], c:0},
+      {q:'Se o peso for alto, o personagem fica:', a:['Mais forte','Mais lento','Invisível','Imortal'], c:1},
+      {q:'Qual é a penalidade de morrer?', a:['Perde XP','Perde loot','Perde nível','Nada'], c:1},
+      {q:'O jogo incentiva:', a:['Camper','Tática','Aleatoriedade','Corrida'], c:1},
+      {q:'Qual item recupera vida?', a:['Bandagem','Bala','Granada','Colete'], c:0},
+      {q:'Arena Breakout tem sistema de:', a:['Clima','Magia','Skills','Classes'], c:0},
+      {q:'O inventário do jogo é:', a:['Simples','Realista','Automático','Infinito'], c:1},
+      {q:'Qual item aumenta capacidade de carga?', a:['Colete','Capacete','Mochila','Arma'], c:2},
+      {q:'O jogo pune jogadores que:', a:['Exploram','Morrem','Correm sem pensar','Atiram'], c:2},
+      {q:'Arena Breakout lembra jogos como:', a:['Minecraft','Escape from Tarkov','CS','Fortnite'], c:1},
+      {q:'Qual fator afeta sua movimentação?', a:['Peso','Cor','Mapa','Som'], c:0},
+      {q:'Qual item pode ser perdido ao morrer?', a:['Skin','Loot','Conta','Nível'], c:1},
+      {q:'Arena Breakout é mais focado em:', a:['Ação rápida','Realismo tático','Fantasia','História'], c:1},
+      {q:'O jogo exige atenção a:', a:['Mapa','Som','Peso','Todos'], c:3},
+      {q:'Qual item reduz dano recebido?', a:['Capacete','Colete','Bota','Luvas'], c:1},
+      {q:'Arena Breakout possui sistema de:', a:['Extração','Battle Royale','Rounds','Campanha'], c:0},
+      {q:'O jogador deve gerenciar:', a:['Inventário','Vida','Peso','Tudo isso'], c:3},
+      {q:'Qual erro comum causa morte rápida?', a:['Boa mira','Rush','Boa tática','Loot leve'], c:1},
+      {q:'Arena Breakout é mais indicado para quem gosta de:', a:['Arcade','Realismo','Cartoon','Casual'], c:1},
+      {q:'Qual item é essencial para sobreviver?', a:['Arma','Vida','Estratégia','Todos'], c:3},
+      {q:'O jogo recompensa quem:', a:['Rush','Pensa','Corre','Ignora loot'], c:1},
+      {q:'Arena Breakout tem economia baseada em:', a:['Gold infinito','Loot','Skins','XP'], c:1},
+      {q:'Qual item ajuda na sobrevivência?', a:['Bandagem','Granada','Mira','Skin'], c:0},
+      {q:'Arena Breakout é um jogo:', a:['Casual','Competitivo','Cartoon','Infantil'], c:1},
+      {q:'Qual aspecto é mais importante?', a:['Mira','Tática','Skin','Velocidade'], c:1},
+      {q:'O jogo pune quem joga sem:', a:['Pensar','Atirar','Andar','Loot'], c:0},
+      {q:'Arena Breakout é inspirado em jogos de:', a:['Sobrevivência','Corrida','Plataforma','Puzzle'], c:0},
+      {q:'Qual item ajuda a carregar mais?', a:['Bolso','Colete','Mochila','Capacete'], c:2},
+      {q:'Qual sistema diferencia Arena Breakout?', a:['Loot','Extração','Realismo','Todos'], c:3},
+      {q:'Arena Breakout exige atenção constante?', a:['Sim','Não','Às vezes','Nunca'], c:0},
+      {q:'O jogo recompensa planejamento?', a:['Sim','Não','Raramente','Nunca'], c:0},
+      {q:'Arena Breakout é recomendado para jogadores:', a:['Casuais','Impulsivos','Estratégicos','Infantis'], c:2},
+      {q:'Qual item é essencial para extração?', a:['Tempo','Mapa','Sobrevivência','Skin'], c:2},
+      {q:'Arena Breakout é um jogo de:', a:['Sorte','Tática','Corrida','Puzzle'], c:1},
+      {q:'Arena Breakout tem sistema de armas realistas?', a:['Sim','Não','Apenas fantasiosas','Só melee'], c:0},
+      {q:'Qual item aumenta proteção do jogador?', a:['Capacete','Mochila','Botas','Luvas'], c:0},
+      {q:'O loot é encontrado em:', a:['Mapa','Loja','Inventário','Armazém'], c:0},
+      {q:'Arena Breakout tem suporte para quantos jogadores por partida?', a:['2','4','10','Até 20'], c:3},
+      {q:'O peso do inventário afeta:', a:['Velocidade','Mira','Dano','Som'], c:0},
+      {q:'Qual item é usado para curar ferimentos?', a:['Bandagem','Granada','Bala','Arma'], c:0},
+      {q:'Arena Breakout possui modo competitivo?', a:['Sim','Não','Apenas casual','Apenas tutorial'], c:0},
+      {q:'Qual habilidade é importante no jogo?', a:['Tática','Magia','Sorte','Parkour'], c:0},
+      {q:'Qual item ajuda a escapar de inimigos?', a:['Mochila','Mapas','Armas','Nada'], c:1},
+      {q:'Arena Breakout recompensa jogadores cautelosos?', a:['Sim','Não','Às vezes','Nunca'], c:0},
+      {q:'Qual fator pode causar falha na extração?', a:['Peso','Tempo','Inimigos','Todos'], c:3},
+      {q:'Arena Breakout exige atenção ao som?', a:['Sim','Não','Às vezes','Nunca'], c:0},
+      {q:'Qual item pode ser usado como defesa?', a:['Colete','Bomba','Mapas','Armas'], c:0},
+      {q:'O mapa influencia a estratégia do jogador?', a:['Sim','Não','Pouco','Nunca'], c:0},
+      {q:'Arena Breakout é focado em:', a:['FPS','RPG','MOBA','Plataforma'], c:0},
+      {q:'Qual habilidade é mais importante?', a:['Mira','Magia','Parkour','Construção'], c:0},
+      {q:'O que é mais importante no loot?', a:['Qualidade','Quantidade','Peso','Velocidade'], c:0},
+      {q:'O jogo permite cooperação entre jogadores?', a:['Sim','Não','Só solo','Só clãs'], c:0},
+      {q:'Qual item aumenta chances de sobrevivência?', a:['Arma','Bandagem','Mochila','Todos'], c:3}
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    const qEl = document.getElementById('question');
+    const aEl = document.getElementById('answers');
+    const scoreEl = document.getElementById('score');
+
+    function loadQuestion() {
+      if (current >= questions.length) {
+        qEl.innerHTML = `Fim do quiz! Pontuação: ${score}/${questions.length}`;
+        aEl.innerHTML = '';
+        return;
+      }
+
+      qEl.textContent = questions[current].q;
+      aEl.innerHTML = '';
+
+      questions[current].a.forEach((ans, i) => {
+        const btn = document.createElement('button');
+        btn.textContent = ans;
+        btn.onclick = () => answer(i);
+        aEl.appendChild(btn);
+      });
+    }
+
+    function answer(index) {
+      if (index === questions[current].c) {
+        score++;
+        scoreEl.textContent = score;
+      }
+      current++;
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
